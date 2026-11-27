@@ -1,0 +1,493 @@
+{
+  "rule_family": "posture",
+  "rule": {
+    "accel_g": 1.65,
+    "gyro_dps": 130,
+    "confirm_ms": 400,
+    "min_angle_deg": 25,
+    "max_post_gyro_rms_dps": null,
+    "max_post_accel_rms_g": null
+  },
+  "timing_ms": {
+    "pre_accel_mean_window_relative_to_impact": [
+      -550,
+      -150
+    ],
+    "local_gyro_peak_window_relative_to_impact": [
+      -250,
+      100
+    ],
+    "post_window_relative_to_impact": [
+      100,
+      400
+    ],
+    "minimum_samples_per_pre_and_post_window": 3,
+    "refractory": 1500,
+    "reset_on_gap_over": 250
+  },
+  "procedure": [
+    "Start a candidate on each sample with acceleration norm >= accel_g.",
+    "At the first sample at or after confirm_ms, compare local gyro peak and the enabled confirmation thresholds.",
+    "Posture is the angle between pre- and post-window mean acceleration vectors.",
+    "Settling requires both post gyro magnitude RMS and post acceleration residual-vector magnitude RMS below their maxima.",
+    "The pre and local gyro windows are left-inclusive and right-exclusive; the post window includes the confirmation sample.",
+    "Require continuous sample IDs with no timestamp gap over the limit across evidence and confirmation.",
+    "On alert, discard pending candidates and ignore candidates started during the refractory period."
+  ],
+  "evaluation": {
+    "event_hit": "Alert sample from annotated impact through event end, inclusive.",
+    "test_status": "Fixed comparison split, previously used for the baseline; no fresh recordings.",
+    "selection_scope": "Only train recordings. Rank thresholds inside each fold, choose family by out-of-fold balanced recording score, refit thresholds on all train.",
+    "folds": 3,
+    "seed": 42,
+    "candidate_count": 4872,
+    "train_by_family": {
+      "posture": {
+        "out_of_fold": {
+          "fall_events_detected": 8,
+          "fall_events_total": 11,
+          "fall_event_recall": 0.7272727272727273,
+          "normal_recordings_with_false_alert": 4,
+          "normal_recordings_total": 37,
+          "false_alerts_on_normal_recordings": 39,
+          "alerts_outside_fall_intervals": 2,
+          "alerts_before_impact_inside_fall_intervals": 0,
+          "detection_delays_ms": [
+            350,
+            702,
+            400,
+            350,
+            700,
+            750,
+            550,
+            150
+          ],
+          "balanced_recording_score": 0.8095823095823096
+        },
+        "full_train": {
+          "fall_events_detected": 10,
+          "fall_events_total": 11,
+          "fall_event_recall": 0.9090909090909091,
+          "normal_recordings_with_false_alert": 4,
+          "normal_recordings_total": 37,
+          "false_alerts_on_normal_recordings": 46,
+          "alerts_outside_fall_intervals": 1,
+          "alerts_before_impact_inside_fall_intervals": 0,
+          "detection_delays_ms": [
+            350,
+            446,
+            400,
+            350,
+            950,
+            400,
+            400,
+            850,
+            301,
+            150
+          ],
+          "balanced_recording_score": 0.9004914004914005
+        },
+        "rule": {
+          "accel_g": 1.65,
+          "gyro_dps": 130,
+          "confirm_ms": 400,
+          "min_angle_deg": 25,
+          "max_post_gyro_rms_dps": null,
+          "max_post_accel_rms_g": null
+        }
+      },
+      "settling": {
+        "out_of_fold": {
+          "fall_events_detected": 1,
+          "fall_events_total": 11,
+          "fall_event_recall": 0.09090909090909091,
+          "normal_recordings_with_false_alert": 7,
+          "normal_recordings_total": 37,
+          "false_alerts_on_normal_recordings": 28,
+          "alerts_outside_fall_intervals": 1,
+          "alerts_before_impact_inside_fall_intervals": 0,
+          "detection_delays_ms": [
+            800
+          ],
+          "balanced_recording_score": 0.4508599508599508
+        },
+        "full_train": {
+          "fall_events_detected": 4,
+          "fall_events_total": 11,
+          "fall_event_recall": 0.36363636363636365,
+          "normal_recordings_with_false_alert": 1,
+          "normal_recordings_total": 37,
+          "false_alerts_on_normal_recordings": 1,
+          "alerts_outside_fall_intervals": 1,
+          "alerts_before_impact_inside_fall_intervals": 0,
+          "detection_delays_ms": [
+            650,
+            950,
+            400,
+            450
+          ],
+          "balanced_recording_score": 0.6683046683046684
+        },
+        "rule": {
+          "accel_g": 1.65,
+          "gyro_dps": 130,
+          "confirm_ms": 400,
+          "min_angle_deg": 0,
+          "max_post_gyro_rms_dps": 80,
+          "max_post_accel_rms_g": 0.4
+        }
+      },
+      "posture_and_settling": {
+        "out_of_fold": {
+          "fall_events_detected": 5,
+          "fall_events_total": 11,
+          "fall_event_recall": 0.45454545454545453,
+          "normal_recordings_with_false_alert": 5,
+          "normal_recordings_total": 37,
+          "false_alerts_on_normal_recordings": 11,
+          "alerts_outside_fall_intervals": 1,
+          "alerts_before_impact_inside_fall_intervals": 0,
+          "detection_delays_ms": [
+            500,
+            200,
+            650,
+            250,
+            834
+          ],
+          "balanced_recording_score": 0.6597051597051597
+        },
+        "full_train": {
+          "fall_events_detected": 8,
+          "fall_events_total": 11,
+          "fall_event_recall": 0.7272727272727273,
+          "normal_recordings_with_false_alert": 5,
+          "normal_recordings_total": 37,
+          "false_alerts_on_normal_recordings": 11,
+          "alerts_outside_fall_intervals": 2,
+          "alerts_before_impact_inside_fall_intervals": 0,
+          "detection_delays_ms": [
+            500,
+            1046,
+            200,
+            650,
+            800,
+            250,
+            1150,
+            834
+          ],
+          "balanced_recording_score": 0.7960687960687961
+        },
+        "rule": {
+          "accel_g": 1.25,
+          "gyro_dps": 90,
+          "confirm_ms": 250,
+          "min_angle_deg": 40,
+          "max_post_gyro_rms_dps": 80,
+          "max_post_accel_rms_g": 0.4
+        }
+      }
+    },
+    "held_out_test": {
+      "fall_events_detected": 4,
+      "fall_events_total": 4,
+      "fall_event_recall": 1.0,
+      "normal_recordings_with_false_alert": 3,
+      "normal_recordings_total": 17,
+      "false_alerts_on_normal_recordings": 24,
+      "alerts_outside_fall_intervals": 0,
+      "alerts_before_impact_inside_fall_intervals": 0,
+      "detection_delays_ms": [
+        300,
+        400,
+        300,
+        400
+      ],
+      "balanced_recording_score": 0.9117647058823529,
+      "per_recording": [
+        {
+          "recording": "fall/NGA (13).CSV",
+          "activity": "fall",
+          "fall_detected": true,
+          "first_detection_delay_ms": 300,
+          "alerts": [
+            {
+              "sample": 68,
+              "t_ms": 3450
+            }
+          ]
+        },
+        {
+          "recording": "fall/NGA (2).CSV",
+          "activity": "fall",
+          "fall_detected": true,
+          "first_detection_delay_ms": 400,
+          "alerts": [
+            {
+              "sample": 35,
+              "t_ms": 1800
+            }
+          ]
+        },
+        {
+          "recording": "fall/NGA (5).CSV",
+          "activity": "fall",
+          "fall_detected": true,
+          "first_detection_delay_ms": 300,
+          "alerts": [
+            {
+              "sample": 37,
+              "t_ms": 1900
+            }
+          ]
+        },
+        {
+          "recording": "fall/NGA (7).CSV",
+          "activity": "fall",
+          "fall_detected": true,
+          "first_detection_delay_ms": 400,
+          "alerts": [
+            {
+              "sample": 51,
+              "t_ms": 2600
+            }
+          ]
+        },
+        {
+          "recording": "idle/DUNG YEN (10).CSV",
+          "activity": "idle",
+          "fall_detected": null,
+          "first_detection_delay_ms": null,
+          "alerts": []
+        },
+        {
+          "recording": "idle/DUNG YEN (13).CSV",
+          "activity": "idle",
+          "fall_detected": null,
+          "first_detection_delay_ms": null,
+          "alerts": []
+        },
+        {
+          "recording": "idle/DUNG YEN (14).CSV",
+          "activity": "idle",
+          "fall_detected": null,
+          "first_detection_delay_ms": null,
+          "alerts": []
+        },
+        {
+          "recording": "idle/DUNG YEN (2).CSV",
+          "activity": "idle",
+          "fall_detected": null,
+          "first_detection_delay_ms": null,
+          "alerts": []
+        },
+        {
+          "recording": "idle/DUNG YEN (6).CSV",
+          "activity": "idle",
+          "fall_detected": null,
+          "first_detection_delay_ms": null,
+          "alerts": []
+        },
+        {
+          "recording": "run/CHAY (3).CSV",
+          "activity": "run",
+          "fall_detected": null,
+          "first_detection_delay_ms": null,
+          "alerts": [
+            {
+              "sample": 36,
+              "t_ms": 1850
+            },
+            {
+              "sample": 109,
+              "t_ms": 5500
+            },
+            {
+              "sample": 156,
+              "t_ms": 7850
+            }
+          ]
+        },
+        {
+          "recording": "run/CHAY (7).CSV",
+          "activity": "run",
+          "fall_detected": null,
+          "first_detection_delay_ms": null,
+          "alerts": [
+            {
+              "sample": 14,
+              "t_ms": 750
+            },
+            {
+              "sample": 53,
+              "t_ms": 2700
+            },
+            {
+              "sample": 91,
+              "t_ms": 4600
+            },
+            {
+              "sample": 133,
+              "t_ms": 6700
+            },
+            {
+              "sample": 176,
+              "t_ms": 8850
+            },
+            {
+              "sample": 217,
+              "t_ms": 10900
+            },
+            {
+              "sample": 258,
+              "t_ms": 12950
+            },
+            {
+              "sample": 298,
+              "t_ms": 14950
+            },
+            {
+              "sample": 337,
+              "t_ms": 17000
+            },
+            {
+              "sample": 379,
+              "t_ms": 19100
+            },
+            {
+              "sample": 420,
+              "t_ms": 21150
+            },
+            {
+              "sample": 459,
+              "t_ms": 23100
+            },
+            {
+              "sample": 502,
+              "t_ms": 25250
+            },
+            {
+              "sample": 545,
+              "t_ms": 27400
+            },
+            {
+              "sample": 585,
+              "t_ms": 29450
+            },
+            {
+              "sample": 623,
+              "t_ms": 31350
+            },
+            {
+              "sample": 664,
+              "t_ms": 33400
+            }
+          ]
+        },
+        {
+          "recording": "sit_down/NGOI (11).CSV",
+          "activity": "sit_down",
+          "fall_detected": null,
+          "first_detection_delay_ms": null,
+          "alerts": []
+        },
+        {
+          "recording": "sit_down/NGOI (17).CSV",
+          "activity": "sit_down",
+          "fall_detected": null,
+          "first_detection_delay_ms": null,
+          "alerts": []
+        },
+        {
+          "recording": "sit_down/NGOI (24).CSV",
+          "activity": "sit_down",
+          "fall_detected": null,
+          "first_detection_delay_ms": null,
+          "alerts": []
+        },
+        {
+          "recording": "sit_down/NGOI (6).CSV",
+          "activity": "sit_down",
+          "fall_detected": null,
+          "first_detection_delay_ms": null,
+          "alerts": []
+        },
+        {
+          "recording": "sit_down/NGOI (8).CSV",
+          "activity": "sit_down",
+          "fall_detected": null,
+          "first_detection_delay_ms": null,
+          "alerts": []
+        },
+        {
+          "recording": "walk/DI BO (10).CSV",
+          "activity": "walk",
+          "fall_detected": null,
+          "first_detection_delay_ms": null,
+          "alerts": []
+        },
+        {
+          "recording": "walk/DI BO (12).CSV",
+          "activity": "walk",
+          "fall_detected": null,
+          "first_detection_delay_ms": null,
+          "alerts": []
+        },
+        {
+          "recording": "walk/DI BO (17).CSV",
+          "activity": "walk",
+          "fall_detected": null,
+          "first_detection_delay_ms": null,
+          "alerts": [
+            {
+              "sample": 32,
+              "t_ms": 1650
+            },
+            {
+              "sample": 187,
+              "t_ms": 9400
+            },
+            {
+              "sample": 295,
+              "t_ms": 14900
+            },
+            {
+              "sample": 446,
+              "t_ms": 22450
+            }
+          ]
+        },
+        {
+          "recording": "walk/DI BO (4).CSV",
+          "activity": "walk",
+          "fall_detected": null,
+          "first_detection_delay_ms": null,
+          "alerts": []
+        },
+        {
+          "recording": "walk/DI BO (6).CSV",
+          "activity": "walk",
+          "fall_detected": null,
+          "first_detection_delay_ms": null,
+          "alerts": []
+        }
+      ]
+    },
+    "original_rule_test": {
+      "recordings": 21,
+      "fall_events_detected": 1,
+      "fall_events_total": 4,
+      "fall_event_recall": 0.25,
+      "normal_recordings_with_false_alert": 3,
+      "normal_recordings_total": 17,
+      "false_alerts_on_normal_recordings": 28,
+      "alerts_outside_fall_intervals": 0,
+      "detection_delays_ms": [
+        0
+      ]
+    }
+  },
+  "input_sha256": {
+    "recording_split.csv": "d9e7e27263594e3aaf7efb7dca34f07abbecb5e96af0565776094f6953286b90",
+    "fall_events.csv": "ed22af48e8aad1ec48ed57fe9dc15e7ee084338a1a7160b1a15dcfe42394ec6b"
+  }
+}
