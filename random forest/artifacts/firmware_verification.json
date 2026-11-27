@@ -1,0 +1,15 @@
+{
+  "recordings": 69,
+  "csv_feature_replay": {
+    "samples": 35873,
+    "windows": 3346,
+    "mismatches": []
+  },
+  "reconstructed_adc_replay": {
+    "samples": 35873,
+    "windows": 3346,
+    "mismatches": []
+  },
+  "test_replay_windows": 1072,
+  "test_replay_mismatches": 0
+}

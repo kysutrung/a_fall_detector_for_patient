@@ -1,0 +1,391 @@
+{
+  "estimator": "RandomForestClassifier",
+  "parameters": {
+    "n_estimators": 32,
+    "max_depth": 6,
+    "class_weight": "balanced",
+    "random_state": 42
+  },
+  "feature_names": [
+    "ax_g_min",
+    "ax_g_max",
+    "ax_g_mean",
+    "ax_g_mean_abs_diff",
+    "ay_g_min",
+    "ay_g_max",
+    "ay_g_mean",
+    "ay_g_mean_abs_diff",
+    "az_g_min",
+    "az_g_max",
+    "az_g_mean",
+    "az_g_mean_abs_diff",
+    "gx_dps_min",
+    "gx_dps_max",
+    "gx_dps_mean",
+    "gx_dps_mean_abs_diff",
+    "gy_dps_min",
+    "gy_dps_max",
+    "gy_dps_mean",
+    "gy_dps_mean_abs_diff",
+    "gz_dps_min",
+    "gz_dps_max",
+    "gz_dps_mean",
+    "gz_dps_mean_abs_diff"
+  ],
+  "scikit_learn_version": "1.7.2",
+  "numpy_version": "2.3.5",
+  "joblib_version": "1.5.2",
+  "recordings": {
+    "train": 48,
+    "test": 21
+  },
+  "window_counts": {
+    "train": {
+      "0": 2200,
+      "1": 25
+    },
+    "test": {
+      "0": 1048,
+      "1": 7
+    }
+  },
+  "input_sha256": {
+    "windows.csv": "1d8dd9cf6a62d9b37618cc8c10afff94dc5f9cfe788279e3eb280d376aeb73e2",
+    "recording_split.csv": "d9e7e27263594e3aaf7efb7dca34f07abbecb5e96af0565776094f6953286b90",
+    "fall_events.csv": "ed22af48e8aad1ec48ed57fe9dc15e7ee084338a1a7160b1a15dcfe42394ec6b"
+  },
+  "window_evaluation": {
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix_rows_true_columns_predicted": [
+      [
+        1048,
+        0
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "fall_recall": 0.5714285714285714,
+    "fall_precision": 1.0,
+    "false_positives_by_activity": {
+      "fall": {
+        "positive_predictions_on_negative_windows": 0,
+        "negative_windows": 17,
+        "false_positive_rate": 0.0
+      },
+      "idle": {
+        "positive_predictions_on_negative_windows": 0,
+        "negative_windows": 318,
+        "false_positive_rate": 0.0
+      },
+      "run": {
+        "positive_predictions_on_negative_windows": 0,
+        "negative_windows": 123,
+        "false_positive_rate": 0.0
+      },
+      "sit_down": {
+        "positive_predictions_on_negative_windows": 0,
+        "negative_windows": 86,
+        "false_positive_rate": 0.0
+      },
+      "walk": {
+        "positive_predictions_on_negative_windows": 0,
+        "negative_windows": 504,
+        "false_positive_rate": 0.0
+      }
+    }
+  },
+  "replay_evaluation": {
+    "fall_recordings": 4,
+    "fall_recordings_with_eligible_event_windows": 4,
+    "fall_recordings_detected": 3,
+    "fall_event_recall": 0.75,
+    "fall_detection_delays_ms": [
+      350,
+      645,
+      433
+    ],
+    "normal_recordings": 17,
+    "normal_recordings_with_false_alerts": 0,
+    "false_alert_episodes_on_normal_recordings": 0,
+    "per_recording": [
+      {
+        "recording": "fall/NGA (13).CSV",
+        "activity": "fall",
+        "replayed_windows": 15,
+        "duration_rejected_windows": 0,
+        "positive_predictions": 4,
+        "alert_episodes": 1,
+        "false_positive_windows": 0,
+        "ambiguous_positive_windows": 2,
+        "event_window_available": true,
+        "fall_detected": true,
+        "delay_from_impact_ms": 350
+      },
+      {
+        "recording": "fall/NGA (2).CSV",
+        "activity": "fall",
+        "replayed_windows": 10,
+        "duration_rejected_windows": 0,
+        "positive_predictions": 4,
+        "alert_episodes": 1,
+        "false_positive_windows": 0,
+        "ambiguous_positive_windows": 3,
+        "event_window_available": true,
+        "fall_detected": true,
+        "delay_from_impact_ms": 645
+      },
+      {
+        "recording": "fall/NGA (5).CSV",
+        "activity": "fall",
+        "replayed_windows": 10,
+        "duration_rejected_windows": 0,
+        "positive_predictions": 1,
+        "alert_episodes": 1,
+        "false_positive_windows": 0,
+        "ambiguous_positive_windows": 0,
+        "event_window_available": true,
+        "fall_detected": true,
+        "delay_from_impact_ms": 433
+      },
+      {
+        "recording": "fall/NGA (7).CSV",
+        "activity": "fall",
+        "replayed_windows": 6,
+        "duration_rejected_windows": 0,
+        "positive_predictions": 1,
+        "alert_episodes": 1,
+        "false_positive_windows": 0,
+        "ambiguous_positive_windows": 1,
+        "event_window_available": true,
+        "fall_detected": false,
+        "delay_from_impact_ms": null
+      },
+      {
+        "recording": "idle/DUNG YEN (10).CSV",
+        "activity": "idle",
+        "replayed_windows": 65,
+        "duration_rejected_windows": 0,
+        "positive_predictions": 0,
+        "alert_episodes": 0,
+        "false_positive_windows": 0,
+        "ambiguous_positive_windows": 0,
+        "event_window_available": null,
+        "fall_detected": null,
+        "delay_from_impact_ms": null
+      },
+      {
+        "recording": "idle/DUNG YEN (13).CSV",
+        "activity": "idle",
+        "replayed_windows": 59,
+        "duration_rejected_windows": 0,
+        "positive_predictions": 0,
+        "alert_episodes": 0,
+        "false_positive_windows": 0,
+        "ambiguous_positive_windows": 0,
+        "event_window_available": null,
+        "fall_detected": null,
+        "delay_from_impact_ms": null
+      },
+      {
+        "recording": "idle/DUNG YEN (14).CSV",
+        "activity": "idle",
+        "replayed_windows": 72,
+        "duration_rejected_windows": 0,
+        "positive_predictions": 0,
+        "alert_episodes": 0,
+        "false_positive_windows": 0,
+        "ambiguous_positive_windows": 0,
+        "event_window_available": null,
+        "fall_detected": null,
+        "delay_from_impact_ms": null
+      },
+      {
+        "recording": "idle/DUNG YEN (2).CSV",
+        "activity": "idle",
+        "replayed_windows": 61,
+        "duration_rejected_windows": 0,
+        "positive_predictions": 0,
+        "alert_episodes": 0,
+        "false_positive_windows": 0,
+        "ambiguous_positive_windows": 0,
+        "event_window_available": null,
+        "fall_detected": null,
+        "delay_from_impact_ms": null
+      },
+      {
+        "recording": "idle/DUNG YEN (6).CSV",
+        "activity": "idle",
+        "replayed_windows": 61,
+        "duration_rejected_windows": 0,
+        "positive_predictions": 0,
+        "alert_episodes": 0,
+        "false_positive_windows": 0,
+        "ambiguous_positive_windows": 0,
+        "event_window_available": null,
+        "fall_detected": null,
+        "delay_from_impact_ms": null
+      },
+      {
+        "recording": "run/CHAY (3).CSV",
+        "activity": "run",
+        "replayed_windows": 58,
+        "duration_rejected_windows": 0,
+        "positive_predictions": 0,
+        "alert_episodes": 0,
+        "false_positive_windows": 0,
+        "ambiguous_positive_windows": 0,
+        "event_window_available": null,
+        "fall_detected": null,
+        "delay_from_impact_ms": null
+      },
+      {
+        "recording": "run/CHAY (7).CSV",
+        "activity": "run",
+        "replayed_windows": 65,
+        "duration_rejected_windows": 0,
+        "positive_predictions": 0,
+        "alert_episodes": 0,
+        "false_positive_windows": 0,
+        "ambiguous_positive_windows": 0,
+        "event_window_available": null,
+        "fall_detected": null,
+        "delay_from_impact_ms": null
+      },
+      {
+        "recording": "sit_down/NGOI (11).CSV",
+        "activity": "sit_down",
+        "replayed_windows": 19,
+        "duration_rejected_windows": 0,
+        "positive_predictions": 0,
+        "alert_episodes": 0,
+        "false_positive_windows": 0,
+        "ambiguous_positive_windows": 0,
+        "event_window_available": null,
+        "fall_detected": null,
+        "delay_from_impact_ms": null
+      },
+      {
+        "recording": "sit_down/NGOI (17).CSV",
+        "activity": "sit_down",
+        "replayed_windows": 18,
+        "duration_rejected_windows": 0,
+        "positive_predictions": 0,
+        "alert_episodes": 0,
+        "false_positive_windows": 0,
+        "ambiguous_positive_windows": 0,
+        "event_window_available": null,
+        "fall_detected": null,
+        "delay_from_impact_ms": null
+      },
+      {
+        "recording": "sit_down/NGOI (24).CSV",
+        "activity": "sit_down",
+        "replayed_windows": 7,
+        "duration_rejected_windows": 0,
+        "positive_predictions": 0,
+        "alert_episodes": 0,
+        "false_positive_windows": 0,
+        "ambiguous_positive_windows": 0,
+        "event_window_available": null,
+        "fall_detected": null,
+        "delay_from_impact_ms": null
+      },
+      {
+        "recording": "sit_down/NGOI (6).CSV",
+        "activity": "sit_down",
+        "replayed_windows": 12,
+        "duration_rejected_windows": 0,
+        "positive_predictions": 0,
+        "alert_episodes": 0,
+        "false_positive_windows": 0,
+        "ambiguous_positive_windows": 0,
+        "event_window_available": null,
+        "fall_detected": null,
+        "delay_from_impact_ms": null
+      },
+      {
+        "recording": "sit_down/NGOI (8).CSV",
+        "activity": "sit_down",
+        "replayed_windows": 30,
+        "duration_rejected_windows": 0,
+        "positive_predictions": 0,
+        "alert_episodes": 0,
+        "false_positive_windows": 0,
+        "ambiguous_positive_windows": 0,
+        "event_window_available": null,
+        "fall_detected": null,
+        "delay_from_impact_ms": null
+      },
+      {
+        "recording": "walk/DI BO (10).CSV",
+        "activity": "walk",
+        "replayed_windows": 150,
+        "duration_rejected_windows": 0,
+        "positive_predictions": 0,
+        "alert_episodes": 0,
+        "false_positive_windows": 0,
+        "ambiguous_positive_windows": 0,
+        "event_window_available": null,
+        "fall_detected": null,
+        "delay_from_impact_ms": null
+      },
+      {
+        "recording": "walk/DI BO (12).CSV",
+        "activity": "walk",
+        "replayed_windows": 132,
+        "duration_rejected_windows": 0,
+        "positive_predictions": 0,
+        "alert_episodes": 0,
+        "false_positive_windows": 0,
+        "ambiguous_positive_windows": 0,
+        "event_window_available": null,
+        "fall_detected": null,
+        "delay_from_impact_ms": null
+      },
+      {
+        "recording": "walk/DI BO (17).CSV",
+        "activity": "walk",
+        "replayed_windows": 54,
+        "duration_rejected_windows": 0,
+        "positive_predictions": 0,
+        "alert_episodes": 0,
+        "false_positive_windows": 0,
+        "ambiguous_positive_windows": 0,
+        "event_window_available": null,
+        "fall_detected": null,
+        "delay_from_impact_ms": null
+      },
+      {
+        "recording": "walk/DI BO (4).CSV",
+        "activity": "walk",
+        "replayed_windows": 61,
+        "duration_rejected_windows": 0,
+        "positive_predictions": 0,
+        "alert_episodes": 0,
+        "false_positive_windows": 0,
+        "ambiguous_positive_windows": 0,
+        "event_window_available": null,
+        "fall_detected": null,
+        "delay_from_impact_ms": null
+      },
+      {
+        "recording": "walk/DI BO (6).CSV",
+        "activity": "walk",
+        "replayed_windows": 107,
+        "duration_rejected_windows": 0,
+        "positive_predictions": 0,
+        "alert_episodes": 0,
+        "false_positive_windows": 0,
+        "ambiguous_positive_windows": 0,
+        "event_window_available": null,
+        "fall_detected": null,
+        "delay_from_impact_ms": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+recording,start_sample,impact_sample,end_sample,status,note
+fall/NGA (1).CSV,39,49,69,provisional,IMU impact candidate
+fall/NGA (2).CSV,17,27,47,provisional,IMU impact candidate
+fall/NGA (3).CSV,59,69,89,provisional,IMU impact candidate
+fall/NGA (4).CSV,18,28,48,provisional,IMU impact candidate
+fall/NGA (5).CSV,21,31,51,provisional,IMU impact candidate
+fall/NGA (6).CSV,39,49,69,provisional,IMU impact candidate
+fall/NGA (7).CSV,33,43,63,provisional,IMU impact candidate
+fall/NGA (8).CSV,106,116,136,provisional,IMU impact candidate
+fall/NGA (9).CSV,53,63,83,provisional,IMU impact candidate
+fall/NGA (10).CSV,57,67,87,provisional,IMU impact candidate
+fall/NGA (11).CSV,59,69,89,provisional,IMU impact candidate
+fall/NGA (12).CSV,66,76,96,provisional,IMU impact candidate
+fall/NGA (13).CSV,52,62,82,provisional,IMU impact candidate
+fall/NGA (14).CSV,43,53,73,provisional,IMU impact candidate
+fall/NGA (15).CSV,50,84,104,provisional,Two candidate impacts at 60 and 84; stronger peak at 84 used

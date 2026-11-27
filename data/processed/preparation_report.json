@@ -1,0 +1,39 @@
+{
+  "recordings": {
+    "train": 48,
+    "test": 21
+  },
+  "windows": {
+    "test_FALL_0": 1048,
+    "test_FALL_1": 7,
+    "train_FALL_0": 2200,
+    "train_FALL_1": 25
+  },
+  "excluded_windows": {
+    "ambiguous": 66
+  },
+  "positive_windows_per_fall_recording": {
+    "fall/NGA (1).CSV": 3,
+    "fall/NGA (10).CSV": 2,
+    "fall/NGA (11).CSV": 3,
+    "fall/NGA (12).CSV": 2,
+    "fall/NGA (13).CSV": 2,
+    "fall/NGA (14).CSV": 2,
+    "fall/NGA (15).CSV": 2,
+    "fall/NGA (2).CSV": 1,
+    "fall/NGA (3).CSV": 3,
+    "fall/NGA (4).CSV": 1,
+    "fall/NGA (5).CSV": 2,
+    "fall/NGA (6).CSV": 3,
+    "fall/NGA (7).CSV": 2,
+    "fall/NGA (8).CSV": 2,
+    "fall/NGA (9).CSV": 2
+  },
+  "window_samples": 40,
+  "stride_samples": 10,
+  "window_duration_ms": [
+    1750,
+    2150
+  ],
+  "split_seed": 42
+}
